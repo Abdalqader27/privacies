@@ -15,6 +15,7 @@ Zulal has no account, no ads, no purchases and no analytics. What you do in it i
 - Your choices: language, look, prayer and reminder settings, and reminders in your own words.
 - What you did: prayers marked, dhikr counted, pages read, fasts, questions answered, and saved ayahs, hadith and duas. The daily history is kept for one year. Older days are deleted when the app opens.
 - How many days in a row you opened the app, and your longest run.
+- If you use "Days off prayer": the days it started and ended.
 - What you wrote to work out your zakat.
 - In the part for children: which ayahs the child has done. It does not use the microphone.
 - Your place: the city you chose, or the last location the phone gave.
