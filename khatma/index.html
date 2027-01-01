@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family khatma · ختمة العائلة</title>
+<!-- Nothing is loaded and nothing can be sent: the names are in the part after #, which a browser keeps to itself. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="A khatma of the Quran shared in a family, in the app Zulal.">
+<style>
+  :root { --top: #cbe4e5; --bottom: #f9dfcf; --water: #25858a; --deep: #0b3b4c; --ink: #0f3540; --card: #ffffffb8; --paper: #fff }
+  @media (prefers-color-scheme: dark) {
+    :root { --top: #0a1929; --bottom: #1b4052; --water: #1f7285; --deep: #05202f; --ink: #e4f3f2; --card: #ffffff1f; --paper: #0a1929 }
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(var(--top), var(--bottom)) fixed; font: 500 1.06rem/1.5 ui-rounded, system-ui, sans-serif }
+  main { max-width: 36rem; margin: auto; padding: 1.5rem 1rem 3rem; display: grid; gap: .9rem }
+  [hidden] { display: none !important }
+  h1, h2, p, ul { margin: 0; overflow-wrap: anywhere }
+  h1 { font-size: 1.6rem; line-height: 1.2 }
+  h2 { font-size: 1.2rem }
+  .pool { border-radius: 2.5rem; overflow: hidden; color: #fff; background: linear-gradient(to top, color-mix(in srgb, var(--water) 70%, var(--deep)) var(--level), var(--deep) calc(var(--level) + .3%)) }
+  .pool > header { padding: 1.3rem 1.4rem .4rem; display: grid; gap: .2rem }
+  .juz { list-style: none; padding: 1rem .5rem 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); gap: .8rem .3rem; text-align: center; font-size: .9rem; line-height: 1.2 }
+  .juz b { display: grid; place-content: center; width: 3.6rem; height: 3.6rem; margin: 0 auto .25rem; border-radius: 50%; border: 1.5px solid #ffffff66; font-size: 1.35rem; line-height: 1; background: linear-gradient(to top, var(--water) var(--level), #ffffff14 calc(var(--level) + 1%)) }
+  .juz small { display: block; font-size: .8rem }
+  .juz span { display: block; overflow-wrap: anywhere }
+  .card { background: var(--card); border-radius: 2rem; padding: 1.1rem 1.3rem; display: grid; gap: .6rem }
+  .button { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .6rem 1.4rem; border: 0; border-radius: 2rem; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; color: var(--paper); background: var(--ink) }
+  .quiet { color: var(--ink); background: var(--card) }
+  :focus-visible { outline: 3px solid var(--water); outline-offset: 3px }
+  textarea { width: 100%; min-height: 6rem; border: 0; border-radius: 1.2rem; padding: .8rem; font: .9rem/1.4 ui-monospace, monospace; color: var(--ink); background: var(--card) }
+</style>
+</head>
+<body>
+<main>
+  <a class="button" id="open" hidden></a>
+  <section class="pool" id="pool" hidden>
+    <header>
+      <h1 id="name"></h1>
+      <p id="reason"></p>
+      <p><strong id="done"></strong></p>
+      <p id="end"></p>
+    </header>
+    <ul class="juz" id="juz"></ul>
+  </section>
+  <p class="card" id="trouble" role="alert" hidden></p>
+  <button class="button quiet" id="copy" type="button" hidden></button>
+  <p id="copied" role="status"></p>
+  <textarea id="code" readonly hidden></textarea>
+  <section class="card">
+    <h2 id="howTitle"></h2>
+    <p id="how"></p>
+    <p id="privacy"></p>
+  </section>
+</main>
+<script>
+'use strict';
+const words = {
+  en: {
+    dir: 'ltr', title: 'Family khatma', free: 'Not taken', read: '✓ read',
+    done: n => n === 30 ? 'The whole Quran is read' : `${n} of 30 juz read`, round: n => `Round ${n}`, end: day => `Last day: ${day}`, juz: n => `Juz ${n}`,
+    open: 'Open in Zulal', copy: 'Copy the code', copied: 'Copied. In Zulal open Quran, then Family khatma, then “I received a khatma”, and paste.',
+    byHand: 'Copy this code yourself:',
+    howTitle: 'How to take a juz', how: 'Open the khatma in the app Zulal, which is free. Take a juz there, and send the khatma back to your family. If nothing opens, install Zulal first and come back to this page, or copy the code.',
+    privacy: 'This page sends nothing. The names are only in the link you opened.',
+    none: 'There is no khatma in this link. Open the link from the message of your family once more.',
+    broken: 'A part of the link is missing. Open it from the message once more, or copy the whole message into Zulal.',
+    newer: 'This khatma was made with a newer Zulal. You can still open it in the app.',
+  },
+  ar: {
+    dir: 'rtl', title: 'ختمة العائلة', free: 'متاح', read: '✓ قُرئ',
+    done: n => n === 30 ? 'خُتم القرآن كاملًا' : `المقروء: ${n} من 30 جزءًا`, round: n => `الختمة رقم ${n}`, end: day => `يوم الختم: ${day}`, juz: n => `الجزء ${n}`,
+    open: 'افتح في زلال', copy: 'انسخ الرمز', copied: 'تم النسخ. افتح في زلال: القرآن، ثم ختمة العائلة، ثم «وصلتني ختمة»، وألصقه.',
+    byHand: 'انسخ هذا الرمز بنفسك:',
+    howTitle: 'كيف تأخذ جزءًا', how: 'افتح الختمة في تطبيق زلال المجاني، وخذ جزءًا، ثم أرسل الختمة إلى عائلتك. إن لم يُفتح شيء فثبّت زلال أولًا ثم عد إلى هذه الصفحة، أو انسخ الرمز.',
+    privacy: 'لا ترسل هذه الصفحة شيئًا. الأسماء موجودة في الرابط الذي فتحته فقط.',
+    none: 'لا توجد ختمة في هذا الرابط. افتح الرابط من رسالة عائلتك مرة أخرى.',
+    broken: 'ينقص جزء من الرابط. افتحه من الرسالة مرة أخرى، أو انسخ الرسالة كلها إلى زلال.',
+    newer: 'صُنعت هذه الختمة بإصدار أحدث من زلال. ما زال بإمكانك فتحها في التطبيق.',
+  },
+};
+const lang = (navigator.language || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en', say = words[lang];
+
+// The same reading as lib/family/logic/code.dart, with the same limits.
+const hidden = /[\u00AD\u061C\u200B\u200E\u200F\u2028-\u202E\u2060-\u206F\uFEFF\uFFF9-\uFFFB\u0000-\u001F\u007F-\u009F]/;
+
+function readKhatma(letters) {
+  if (letters.length > 120000) throw Error('too long');
+  const all = [];
+  let held = 0, bits = 0;
+  for (const letter of letters) {
+    held = held << 5 | 'abcdefghijklmnopqrstuvwxyz234567'.indexOf(letter);
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      all.push(held >> bits & 255);
+      held &= (1 << bits) - 1;
+    }
+  }
+  if (all.length < 8) throw Error('too short');
+  const bytes = all.slice(0, -4), sum = all.slice(-4).reduce((a, b) => (a << 8 | b) >>> 0, 0);
+  let crc = 0xFFFFFFFF;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = crc & 1 ? crc >>> 1 ^ 0xEDB88320 : crc >>> 1;
+  }
+  if ((crc ^ 0xFFFFFFFF) >>> 0 !== sum) throw Error('wrong sum');
+
+  let at = 0;
+  const take = count => {
+    if (at + count > bytes.length) throw Error('too short');
+    return bytes.slice(at, at += count);
+  };
+  const number = most => {
+    let value = 0;
+    for (let shift = 0; shift < 21; shift += 7) {
+      const byte = take(1)[0];
+      value |= (byte & 127) << shift;
+      if (byte < 128) {
+        if (value > most) break;
+        return value;
+      }
+    }
+    throw Error('too large');
+  };
+  const text = most => {
+    const said = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(new Uint8Array(take(number(most * 3))));
+    if (said.length > most || hidden.test(said)) throw Error('not a clean text');
+    return said;
+  };
+
+  take(8);
+  const khatma = {round: number(999), juz: Array.from({length: 31}, () => [])};
+  number(9999);
+  khatma.name = text(60);
+  khatma.reason = text(120);
+  const end = number(36500);
+  khatma.end = end && new Date(Date.UTC(2020, 0, end));
+  for (let people = number(250); people > 0; people--) {
+    take(4);
+    number(9999);
+    const name = text(40);
+    number(9999);
+    for (let turns = number(30); turns > 0; turns--) {
+      const byte = take(1)[0], juz = byte & 31, kind = byte >> 5;
+      if (juz < 1 || juz > 30 || kind > 2) throw Error('no such juz');
+      const taken = kind < 2 ? 1 : number(9999), read = kind < 2 ? kind : number(9999);
+      if (taken % 2 || read % 2) khatma.juz[juz].push({name, read: read % 2 === 1});
+    }
+  }
+  if (at !== bytes.length) throw Error('too long');
+  return khatma;
+}
+
+const $ = id => document.getElementById(id);
+// Everything from the link goes in as text, never as HTML.
+const put = (id, text) => { $(id).textContent = text; $(id).hidden = !text; };
+
+function show() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = say.dir;
+  document.title = say.title;
+  for (const id of ['open', 'copy', 'howTitle', 'how', 'privacy']) $(id).textContent = say[id];
+  for (const id of ['pool', 'open', 'copy', 'code', 'trouble']) $(id).hidden = true;
+  $('copied').textContent = '';
+
+  const found = /zk([0-9]{1,3})-([a-z2-7]+)/i.exec(location.hash);
+  if (!found) return put('trouble', say.none);
+  const code = found[0].toLowerCase(), version = Number(found[1]);
+  if (version <= 1) {
+    try {
+      if (version !== 1) throw Error('no such version');
+      draw(readKhatma(found[2].toLowerCase()));
+    } catch (_) {
+      return put('trouble', say.broken);
+    }
+  } else {
+    put('trouble', say.newer);
+  }
+  $('open').href = `zulal://khatma/${code}`;
+  $('open').hidden = $('copy').hidden = false;
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      $('copied').textContent = say.copied;
+    } catch (_) {
+      // Some apps show pages in a window of their own that may not copy.
+      $('copied').textContent = say.byHand;
+      $('code').value = code;
+      $('code').hidden = false;
+      $('code').focus();
+      $('code').select();
+    }
+  };
+}
+
+function draw(khatma) {
+  const done = khatma.juz.filter(who => who.some(one => one.read)).length;
+  put('name', khatma.name);
+  put('reason', khatma.reason);
+  put('done', khatma.round > 1 ? `${say.round(khatma.round)} · ${say.done(done)}` : say.done(done));
+  put('end', khatma.end && done < 30 ? say.end(khatma.end.toLocaleDateString(lang, {dateStyle: 'full', timeZone: 'UTC'})) : '');
+  $('pool').style.setProperty('--level', `${Math.round(done / 30 * 100)}%`);
+  $('juz').replaceChildren(...khatma.juz.slice(1).map((who, i) => {
+    const row = document.createElement('li'), read = who.some(one => one.read);
+    const add = (tag, text) => { const part = document.createElement(tag); part.textContent = text; part.dir = 'auto'; row.append(part); return part; };
+    row.setAttribute('aria-label', [say.juz(i + 1), ...(who.length ? who.map(one => one.name) : [say.free]), ...(read ? [say.read] : [])].join(', '));
+    add('b', i + 1).style.setProperty('--level', read ? '100%' : who.length ? '20%' : '0%');
+    for (const one of who.length ? who : [{name: say.free}]) add('span', one.name);
+    if (read) add('small', say.read);
+    return row;
+  }));
+  $('pool').hidden = false;
+}
+
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>
