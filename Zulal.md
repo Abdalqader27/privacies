@@ -12,9 +12,9 @@ Zulal has no account, no ads, no purchases and no analytics. What you do in it i
 
 ## What is kept on your phone
 
-- Your choices: language, look, prayer and reminder settings, and reminders in your own words.
+- Your choices: language, look, prayer and reminder settings, the minutes from the adhan to the iqamah, and reminders in your own words.
 - What you did: prayers marked, dhikr counted, pages read, fasts, questions answered, and saved ayahs, hadith and duas. The daily history is kept for one year. Older days are deleted when the app opens.
-- How many days in a row you opened the app, and your longest run.
+- How many days in a row you opened the app, and your longest run. Your score and level, if you use them.
 - If you use "Days off prayer": the days it started and ended.
 - What you wrote to work out your zakat.
 - In the part for children: which ayahs the child has done. It does not use the microphone.
@@ -71,10 +71,13 @@ Zulal connects to the internet only when you ask for something that needs it. Th
 | Listen to or download a recitation, or make a video with a reciter's voice | cdn.mp3quran.net, or everyayah.com for one reciter |
 | Download the file that checks your recitation | huggingface.co and its download servers |
 | Download the file that finds hadith by meaning | huggingface.co and its download servers |
+| Download the voice for adhkar and duas, the 3D places and people, or more adhan recordings | Our files at GitHub: github.com and its download servers (githubusercontent.com) |
 | Look for mosques near you | overpass-api.de or overpass.private.coffee |
 | Share your location, for the name of the place | The phone's own service, from Apple or Google |
 
-As with any website, these servers see the internet (IP) address of your phone and what it asks for. Apart from the rounded place for the mosques and the location for the name of the place, the app sends them nothing about you: no name, no history, no recording of your voice and none of what you search for. What they do with their visitor records is in their own policies: [mp3quran.net](https://www.mp3quran.net), [everyayah.com](https://everyayah.com), [huggingface.co/privacy](https://huggingface.co/privacy).
+As with any website, these servers see the internet (IP) address of your phone and what it asks for. Apart from the rounded place for the mosques and the location for the name of the place, the app sends them nothing about you: no name, no history, no recording of your voice and none of what you search for. What they do with their visitor records is in their own policies: [mp3quran.net](https://www.mp3quran.net), [everyayah.com](https://everyayah.com), [huggingface.co/privacy](https://huggingface.co/privacy), [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+Each of these downloads starts only when you ask for it, and its size is shown first. The files at GitHub are ours, but the servers are GitHub's: the app does not tell us who downloads them.
 
 ## Sharing and selling
 
@@ -87,7 +90,7 @@ What Zulal keeps is in the app's own space on your phone, which the phone closes
 ## Deleting
 
 - "Erase what I saved" in Settings deletes what you did, wrote and saved, the recordings of your voice and the mosques that were found. Your settings and your place stay.
-- Downloaded recordings and files can be deleted where you downloaded them.
+- Downloaded recordings and files can be deleted where you downloaded them. The voice, the 3D files and the adhan recordings can be deleted in Settings.
 - Removing the app from your phone deletes everything it kept there. A backup you made with Apple or Google is deleted in their settings.
 
 ## Children
